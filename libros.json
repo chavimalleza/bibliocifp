@@ -27,7 +27,7 @@
     "autor": "Federico García Lorca",
     "anio": 1928,
     "genero": "Poesía",
-    "portada": "/logo.png",
+    "portada": "./logo.png",
     "sinopsis": "Obra cumbre de la lírica española que combina tradición popular y vanguardia.",
     "disponible": false,
     "valoracion": 5
