@@ -16,7 +16,7 @@
     "autor": "Yuval Noah Harari",
     "anio": 2024,
     "genero": "Ensayo",
-    "portada": "/logo.png",
+    "portada": "./logo.png",
     "sinopsis": "Una breve historia de las redes de información desde la Edad de Piedra hasta la inteligencia artificial.",
     "disponible": true,
     "valoracion": 4
