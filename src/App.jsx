@@ -29,7 +29,7 @@ export default function App() {
       dispatch({ type: 'cargaIniciada' });
 
       try {
-        const response = await fetch('/libros.json');
+        const response = await fetch('./libros.json');
         if (!response.ok) {
           throw new Error(`Error HTTP: ${response.status}`);
         }

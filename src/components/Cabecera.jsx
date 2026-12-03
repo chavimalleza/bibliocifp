@@ -5,7 +5,7 @@ export default function Cabecera({ numFavoritos = 0, modoLectura, onToggleModoLe
         <div className="container">
           <a className="navbar-brand d-flex align-items-center" href="#">
             <img
-              src="/logo.png"
+              src="./logo.png"
               alt="Logo BiBliTec"
               width="32"
               height="32"

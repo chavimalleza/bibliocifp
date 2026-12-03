@@ -15,7 +15,7 @@ export default function FormularioLibro({
   const [autor, setAutor] = useState('');
   const [anio, setAnio] = useState(anioActual);
   const [genero, setGenero] = useState('');
-  const [portada, setPortada] = useState('/logo.png');
+  const [portada, setPortada] = useState('./logo.png');
   const [sinopsis, setSinopsis] = useState('');
   const [disponible, setDisponible] = useState(true);
 

@@ -1,24 +1,72 @@
-# React + Vite
+# BiblioCIFP — Aplicación de Gestión de Biblioteca
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web desarrollada con **React**, **Vite** y **Bootstrap 5** para consultar, filtrar, ordenar, dar de alta, editar y gestionar préstamos de un catálogo de libros, además de incluir una estantería personal y un temporizador de lectura.
 
-Currently, two official plugins are available:
+## Enlace en producción (Ampliación)
+- **Web publicada en GitHub Pages:https://chavimalleza.github.io/bibliocifp/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Instalación y ejecución
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clonar o descomprimir el proyecto y entrar en la carpeta:
+   ```bash
+   cd bibliocifp
+   ```
+2. Instalar las dependencias:
+   ```bash
+   npm install
+   ```
+3. Arrancar el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. Generar y previsualizar la versión de producción:
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Notas técnicas del desarrollo
 
-## Ejecución doble de `useEffect` en desarrollo
+- **Ejecución doble de `useEffect` en desarrollo:** En desarrollo, React envuelve la aplicación con `<StrictMode>`, que monta, desmonta y vuelve a montar los componentes al inicio para comprobar que los efectos limpian correctamente sus recursos (`clearInterval`, `clearTimeout`). En producción (`npm run build`), `<StrictMode>` no realiza este doble ciclo y cada efecto se ejecuta una sola vez.
+- **Persistencia de los datos:** Los libros añadidos, editados o eliminados se almacenan en memoria mediante `useReducer`. Al recargar la página, la aplicación vuelve a leer el archivo estático `libros.json` con `fetch`, perdiendo las modificaciones de la sesión.
 
-En modo desarrollo, React envuelve la aplicación con `<StrictMode>`, que monta, desmonta y vuelve a montar cada componente una vez al inicio para comprobar que los efectos tienen una función de limpieza adecuada y no dejan fugas de memoria o suscripciones abiertas. En producción (`npm run build`), `<StrictMode>` no realiza este doble ciclo y cada efecto se ejecuta únicamente una vez por montaje real.
+---
 
-## Persistencia de los datos
+## Revisión de usabilidad y accesibilidad
 
-Los libros añadidos, editados o eliminados desde la interfaz se guardan únicamente en la memoria del navegador mediante el estado de React (`useState`). Al recargar la página, la aplicación vuelve a ejecutar el `fetch` sobre el archivo estático `public/libros.json`, perdiendo los cambios realizados en la sesión.
+- [x] **Todas las imágenes tienen un `alt` descriptivo:** Se revisó que el logotipo (`alt="Logo BiBliTec"`) y cada portada (`alt={\`Portada de \${titulo}\`}`) describan claramente su contenido.
+- [x] **Todos los campos tienen etiqueta enlazada y los errores dicen cómo corregirlos:** Todos los `<input>` y `<select>` tienen su `<label htmlFor="...">` enlazada, y la validación muestra mensajes claros en `invalid-feedback` (por ejemplo, *«Indica un año entre 1450 y 2026»*).
+- [x] **Se puede usar toda la aplicación solo con el teclado (`Tab`, `Intro`, `Esc`) y el foco se ve:** Se utilizan controles nativos accesibles con foco visible de Bootstrap y gestión automática del foco con `useRef` al validar o añadir un libro.
+- [x] **El texto se lee bien en los dos temas:** Se comprobó el contraste entre texto y fondo en botones, badges, alertas y cabecera.
+- [x] **Los botones dicen qué hacen y las acciones destructivas piden confirmación:** Se usan textos descriptivos (*«Prestar»*, *«Devolver»*, *«Añadir libro»*, *«Limpiar filtros»*) y *«Eliminar»* pide confirmación mediante `window.confirm`.
+- [x] **La interfaz funciona a 375, 768 y 1280 px:** Comprobado en el inspector del navegador: 1 columna en móvil (`375 px`) con formulario debajo, 2 columnas en tableta (`768 px`) y 3 columnas con barra lateral en escritorio (`1280 px`).
+- [x] **La consola no muestra errores ni avisos:** Verificada la limpieza de claves `key` en listas, atributos JSX (`className`, `htmlFor`) y limpieza de temporizadores en consola.
+
+---
+
+## Prueba con un usuario
+
+| Tarea realizada | Tiempo | Errores cometidos | Comentarios del usuario |
+| :--- | :---: | :--- | :--- |
+| **1. Buscar un libro de un autor dado** | 11 s | Ninguno | El filtrado en tiempo real al escribir resulta rápido e intuitivo. |
+| **2. Dar de alta un libro nuevo** | 34 s | Intentó enviar el formulario sin elegir género | Valoró positivamente que el cursor saltara automáticamente al campo con error y que la alerta de éxito desapareciera sola. |
+| **3. Añadirlo a su estantería** | 8 s | Dudó al principio dónde consultar los libros guardados | Sugirió añadir un acceso rápido o filtro para ver solo los libros de su estantería. |
+
+**Mejora aplicada a partir de la prueba:** Se revisaron las rutas relativas (`./`) para asegurar que todas las portadas y datos carguen sin fallos en el despliegue, y se destacó visualmente el contador en la cabecera (`Estantería / Favoritos`) para dar mayor visibilidad al estado guardado.
+
+---
+
+## Capturas de pantalla
+
+### Vista en escritorio (1280 px)
+![Vista en escritorio](capturas/escritorio.png)
+
+### Vista en móvil (375 px)
+![Vista en móvil](capturas/movil.png)
+
+### Modo lectura (Temporizador)
+![Modo lectura](capturas/temporizador.png)
