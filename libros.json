@@ -5,7 +5,7 @@
     "autor": "George Orwell",
     "anio": 1949,
     "genero": "Novela",
-    "portada": "/logo.png",
+    "portada": "./logo.png",
     "sinopsis": "En un futuro dominado por el Gran Hermano, Winston Smith lucha por mantener su libertad de pensamiento.",
     "disponible": true,
     "valoracion": 5
